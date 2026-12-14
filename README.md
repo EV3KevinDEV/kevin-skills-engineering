@@ -1,10 +1,10 @@
 # KEVIN ENGINEERING SKILLS
 
-[Install](documentation/installation.md) · [Find a skill](#find-the-right-skill) · [Swarms](#direct-a-swarm) · [xQc levels](#choose-the-xqc-intensity) · [Named voices](#call-the-skunk-works-panel) · [Test results](evaluations/results/report.md)
+[Install](documentation/installation.md) · [Find a skill](#find-the-right-skill) · [Faster builds](#move-a-build-faster) · [Swarms](#direct-a-swarm) · [xQc levels](#choose-the-xqc-intensity) · [Named voices](#call-the-skunk-works-panel) · [Test results](evaluations/pace/report.md)
 
-**14 Codex skills and 31 copy-ready prompts for civilian product development.** Start with `$engineering-director` when several teams need to agree, `$skunk-works` for a product review, or a [specialist](#find-the-right-skill) for one focused decision.
+**14 Codex skills and 37 copy-ready prompts for civilian product development.** Start with `$engineering-director` when several teams need to agree, `$skunk-works` for a product review, or a [specialist](#find-the-right-skill) for one focused decision.
 
-Every skill defaults to **level 3 xQc-inspired rageprompting**. Choose 0 for professional, 1 for direct or 2 for aggressive. Intensity changes how the manager challenges the work. It never changes the evidence required or grants permission to act.
+Every skill defaults to **level 3 xQc-inspired rageprompting**. Just name the skill and give it the problem. Choose 0 for professional, 1 for direct or 2 for aggressive. Intensity changes how the manager challenges the work. It never changes the evidence required or grants permission to act.
 
 ## Try a two-agent release review
 
@@ -13,7 +13,7 @@ Paste the first prompt into Codex. It needs no project files, supplier access or
 ### Decide whether to release
 
 ```text
-$engineering-director Level 3. Swarm this with two independent workers.
+$engineering-director Swarm this with two independent workers.
 We need 65 museum label holders installed plus 5 complete spares.
 
 Cash worker — zero stock, packs of 12 for $18 per pack, 24-piece minimum,
@@ -57,6 +57,79 @@ what changed. What can I approve on paper, and what still needs a sample?
 | [$technical-red-team](skills/technical-red-team/SKILL.md) | Independent engineering challenge or disclosed self-review | [Challenge a performance claim](#challenge-a-performance-claim) |
 | [$engineering-rsi](skills/engineering-rsi/SKILL.md) | Bounded skill evaluation, regression and version selection | [Decide whether to promote a revision](#decide-whether-to-promote-a-revision) |
 
+## Move a build faster
+
+Start with the next unit that has to **pass**. Track the wait for material, answers, inspection and pickup. Keep a second job moving only if it can progress against the same agreed interface.
+
+The examples draw on [Shenzhen and Dongguan build logs](research/shenzhen-builds.md), [supplier order workflows](research/assembly-services.md) and [the research behind the decisions](research/pace.md). The numbers below are fictional. Level 3 and the practical checks are built into the skills.
+
+### Find out whether a rush fee buys time
+
+```text
+$engineering-director We have 12 hours from now to get an accepted
+sample. Build takes 7 hours. Paperwork takes 4 in parallel. Truck pickups
+are at hours 4 and 10, arrival takes 3 hours, receiving test takes 1.
+The driver accepts goods ready exactly at pickup. Standard rush cuts the
+build to 5 hours. Priority cuts it to 4. Run the schedule calculator.
+Now assume one technician handles paperwork before the build. Tell me
+which promises survive. No bookings.
+```
+
+**Check the answer.** With parallel capacity, standard rush saves zero delivery time. Priority reaches acceptance at hour 8 with no pickup buffer. With one technician, both rush options finish at hour 14. The ordinary build misses every listed pickup, so its arrival is unknown. [Run the same example locally](skills/engineering-director/references/schedule.md).
+
+### Get an answer during the factory shift
+
+```text
+$cots-engineering Our Shenzhen assembler has stock for 18 complete kits,
+but we need 60. The placement preview leaves J3 empty and the assembly
+drawing calls it out. Draft a short English and Simplified Chinese reply.
+Ask what blocks one inspected unit, when they need a decision in UTC+8
+and whether the balance can follow separately. Keep the volume order
+on hold. Do not send anything.
+```
+
+### Make progress before the courier arrives
+
+```text
+$rapid-prototyping The connector sample is three days away. We have
+the outline drawing, the mating cable and a laser-cut panel blank.
+What can we learn about service access today? Give the shop one marked
+feature to reproduce, the installer one task and the test owner a
+decision rule. Name what must wait for the actual connector.
+```
+
+### Catch a misleading production sample
+
+```text
+$design-for-manufacturing Our approved keyboard shell was polished by
+the sample shop. The production supplier proposes a different finishing
+line. We have one shift before authorizing 500 units. Set up a first-piece
+review with boundary samples, planned measurements, rework tracking and
+a stop condition. Tell me what evidence could support a partial release.
+```
+
+### Find the real source of a yield problem
+
+```text
+$failure-analysis The shop calls this 98% yield. Of 200 starts, 152
+passed untouched, 44 passed after manual adjustment and 4 remain held.
+The adjustment takes 6 minutes. One bench has 3 hours per shift. Trace
+the capacity problem, define what to preserve before changing the setup
+and tell me which numbers I need by station before blaming a supplier.
+```
+
+### Swarm a handoff across time zones
+
+```text
+$engineering-director Our enclosure shop is in Dongguan. The design
+owner is in California. The last two questions arrived after our team
+logged off. Give one worker the drawing and revision risks, another
+the evidence needed for a decision, and a third the fallback plan.
+Write a one-screen handoff with an owner, local time on both sides,
+permitted changes and the last safe reply. Flag any missing date or
+time-zone assumption. Do not authorize tool changes.
+```
+
 ## Direct a swarm
 
 Use a swarm when workers can answer different questions from the same revision. The lead alone dispatches workers, verifies findings and owns the final decision. If workers are unavailable, ask for a solo assessment with that limitation stated.
@@ -64,7 +137,7 @@ Use a swarm when workers can answer different questions from the same revision. 
 ### Design a premium keyboard
 
 ```text
-$engineering-director Level 3. Swarm a 75% mechanical keyboard concept.
+$engineering-director Swarm a 75% mechanical keyboard concept.
 We need 100 units at a delivered build cost of $95 each. Keep a metal
 top, quiet typing and a replaceable USB port. We have no quotes yet.
 
@@ -98,7 +171,7 @@ facts only. Tell me which reviews actually ran.
 ### Recover a stalled project
 
 ```text
-$engineering-director Level 3. Our robotic vacuum docks reliably in the
+$engineering-director Our robotic vacuum docks reliably in the
 lab but failed 4 of 20 home trials. We have one day before the demo.
 Split the evidence review, the reproduction plan and the customer impact.
 No hardware changes yet. Choose the first test, name the fallback demo
@@ -180,7 +253,7 @@ owner and evidence required before we advertise the promise.
 $skunk-works Simulate Kelly Johnson, Ben Rich, Sherman Mullin, Eric
 Watanabe, Tom Kwasniak and Irene Helley reviewing a camera enclosure.
 The seamless shell looks great but battery replacement takes six screws.
-Let the level 3 xQc manager interrupt the weakest claim once. Give each
+Let the xQc manager interrupt the weakest claim once. Give each
 person one distinct observation, then make one decision and specify
 the smallest physical demonstration that could reverse it.
 ```
@@ -378,6 +451,6 @@ skills and the remote repository unchanged.
 - [Installation and validation](documentation/installation.md) · [Operating guide](documentation/usage.md) · [Worked examples](documentation/examples.md)
 - [Why these boundaries](documentation/architecture.md) · [Baseline](documentation/baseline.md) · [Changes](CHANGELOG.md)
 - [Engineering organizations and conflicting practices](research/organizations.md) · [People and manager evidence](research/people.md) · [Methods](research/methods.md) · [Supplier and CAD research](research/sourcing.md)
-- [Evaluation protocol](evaluations/protocol.md) · [Results and limits](evaluations/results/report.md)
+- [Evaluation protocol](evaluations/protocol.md) · [Initial results](evaluations/results/report.md) · [Fast-build evaluation](evaluations/pace/report.md)
 
 The role interpretations are original and imply no affiliation. A skill is a set of instructions and optional resources. Access to suppliers, CAD importers, field measurements and independent reviewers must be established for each actual project.

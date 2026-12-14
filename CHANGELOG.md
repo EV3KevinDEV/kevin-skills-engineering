@@ -1,5 +1,11 @@
 # Change log
 
+## Factory handoffs and delivery decisions · 2026-12-14
+
+- Updated all 14 skills with practical ways to test a change earlier, coordinate suppliers and protect the next build. Kept level 3 as the default. Added [six prompts](README.md#move-a-build-faster) for a total of 37.
+- Added [field accounts and supplier sources](research/pace.md), English and Simplified Chinese handoffs, pilot and rework checks, and an [offline schedule comparison](skills/engineering-director/references/schedule.md) for pickup windows and shared equipment.
+- Added a verified backup and upgrade path from the earlier 14 packages. Recorded [development and transfer checks](evaluations/pace/report.md) and 30 automated tests.
+
 ## Development library · 2026-12-14
 
 - Expanded one product leadership skill into 14 standalone packages. Preserved seven voices, single-decision reviews, panels and product coverage across hardware, software and services. Moved detailed voice differences into the existing reference.
