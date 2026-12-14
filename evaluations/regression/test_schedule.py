@@ -65,6 +65,33 @@ class ScheduleTests(unittest.TestCase):
         plan["tasks"]["ship"]["slots"] = []
         self.assertEqual(self.run_schedule(plan)["priority rush"]["status"], "unresolved")
 
+    def test_shared_operator_changes_rush_decision(self):
+        plan = json.loads(EXAMPLE)
+        for name in ("build", "paperwork"):
+            plan["tasks"][name]["resource"] = "operator"
+        self.run_schedule(plan, "overlap")
+        plan["tasks"]["build"]["after"] = ["paperwork"]
+        cases = self.run_schedule(plan)
+        self.assertEqual(cases["baseline"]["status"], "unresolved")
+        self.assertEqual(cases["priority rush"]["finish"], "14")
+        self.assertEqual(cases["priority rush"]["tied_with"], ["standard rush"])
+        self.assertEqual(cases["priority rush"]["status"], "late")
+        self.assertIsNone(cases["priority rush"]["hours_saved"])
+
+    def test_rush_cannot_double_book_one_fixture(self):
+        plan = {
+            "unit": "hours", "deadline": 12, "milestone": "end",
+            "tasks": {
+                "first": {"duration": 4, "resource": "bench"},
+                "prep": {"duration": 4},
+                "last": {"after": ["prep"], "duration": 2, "resource": "bench"},
+                "end": {"after": ["first", "last"], "duration": 1}
+            }
+        }
+        self.assertEqual(self.run_schedule(plan)["baseline"]["finish"], "7")
+        plan["alternatives"] = {"rush": {"prep": 2}}
+        self.run_schedule(plan, "rush: overlap")
+
     def test_invalid_plan_rejected_before_reporting(self):
         for change, error in [
             ({"unit": "days"}, "unit"), ({"deadline": None}, "deadline"),
@@ -78,7 +105,7 @@ class ScheduleTests(unittest.TestCase):
 
     def test_invalid_task_rejected_before_reporting(self):
         for task, error in [
-            ({}, "duration"), ({"duration": -1}, "duration"), ({"duration": True}, "duration"),
+            ({}, "duration"), ({"duration": -1}, "duration"), ({"duration": True}, "duration"), ({"duration": 1, "resource": " "}, "resource"),
             ({"duration": "3h"}, "duration"), ({"duration": float("nan")}, "duration"),
             ({"duration": 1, "slots": [-1]}, "slot"), ({"duration": 1, "slot": [2]}, "slots"),
             ({"duration": 1, "after": ["absent"]}, "known tasks"),

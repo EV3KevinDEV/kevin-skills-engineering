@@ -13,7 +13,7 @@ A passed stage label cannot release a different configuration. For each deviatio
 
 ## Prove the test can detect a bad unit
 
-Where feasible use a known good and a known bad reference with a documented defect. Verify the station distinguishes them and records the right serial, setup and result. Repeat after fixture, software or limit changes. An all-green screen with the wrong test revision is an open issue.
+Where feasible use a known good and a known bad reference with a documented defect. Verify the station distinguishes them and records the right serial, setup and result. Repeat after fixture, software or limit changes. If a control fails, segregate output and invalidate affected results since the last verified check. Restore the correct fixture, program and limits, repeat the controls and retest affected units before release.
 
 ## When the field disagrees
 

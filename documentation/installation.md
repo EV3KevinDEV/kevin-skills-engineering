@@ -21,7 +21,7 @@ An extra file, a line-ending change or a proposed removal of an existing file st
 
 For every upgrade, supply `--backup` with a fresh `.zip` filename. On apply, the installer writes one archive containing each complete package to be upgraded, under its original name. It reopens the ZIP, checks the full file list and each SHA-256 digest, then rechecks all affected packages before writing. It leaves identical files in place, replaces changed files individually, and checks each installed package against the source. Run the preview again to confirm there are no pending changes. Keep the private backup out of version control.
 
-An interruption can leave a partial installation. To recover or undo an upgrade, first move the affected package directories outside discovery so you retain any later edits. Inspect the verified archive and restore the original package directories to the target. The ZIP excludes newly added and unchanged packages. Move unwanted additions outside discovery separately. Use a new backup filename for any retry.
+An interruption can leave a partial installation. To recover or undo an upgrade, first move the affected package directories outside discovery so you retain any later edits. Inspect the verified archive and restore the original package directories to the target. Restore into empty paths. Overlaying a ZIP can leave a new script behind and cause a later upgrade to fail. Compare the restored package with its original manifest. The ZIP excludes newly added and unchanged packages. Move unwanted additions outside discovery separately. Use a new backup filename for any retry.
 
 Open a new Codex chat, check the skill selector, then try a prompt from [usage](usage.md). Restart Codex if the list is stale. An installed package is an instruction set. Available tools, worker limits and permissions still depend on the session.
 
@@ -33,4 +33,4 @@ Install PyYAML in a development environment for metadata checks. With system ski
 python -B tools/validate.py
 ```
 
-Use `--validator PATH` to supply the actual trusted skill-creator quick_validate.py when the default path is unavailable. The command imports it as Python. The optional `--tokens` flag requires tiktoken and the o200k_base encoding, which may require network access on first use. The default reports UTF-8 bytes. Runtime skills and the offline cost calculator do not require these validation dependencies.
+Use `--validator PATH` to supply the actual trusted skill-creator quick_validate.py when the default path is unavailable. The command imports it as Python. The optional `--tokens` flag requires tiktoken and the o200k_base encoding, which may require network access on first use. The default reports UTF-8 bytes. Runtime skills and both offline calculators do not require these validation dependencies.

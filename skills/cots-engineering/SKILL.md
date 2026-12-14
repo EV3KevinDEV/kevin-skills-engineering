@@ -13,7 +13,7 @@ Swarm useful parallel work with available subagents. Split maker identity, indep
 
 ## Engineering decision
 
-For a rush order or factory query use the [supplier handoff and bilingual draft](references/factory-handoff.md). Check complete kits against the sample, batch and order minimum. Resolve file revisions, missing placements and proposed substitutions before release. Ask what starts the clock, who holds the material and which pickup the approved lot can reach.
+For a rush order or factory query use the [supplier handoff and bilingual draft](references/factory-handoff.md). Check complete kits against the sample, batch and order minimum. Match drawing, BOM and placement revisions before release. In the draft ask for the order or approval cutoff with time zone, complete-kit date, lead-time trigger, dispatch and arrival. Hold unapproved substitutions.
 
 Identify the exact commercial item before recommending a purchase. Establish acceptable performance at the actual load and environment, physical and data interfaces, region, quantity, need date, service horizon and evidence required. Preserve binding source restrictions.
 

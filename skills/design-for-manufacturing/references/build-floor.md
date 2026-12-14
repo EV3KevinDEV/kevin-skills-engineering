@@ -13,7 +13,7 @@ Ask the person running the station to walk one unit through the actual process. 
 
 Use one cohort and one cutoff time. Mutually exclusive states might be first-pass good, accepted after approved rework, scrap and unresolved. Reconcile the sum to unique starts. Reinspection creates observations, never extra units. State whether failed units have re-entered the line.
 
-Fictional run — 120 starts, 90 first-pass good, 18 more accepted after rework, six scrapped and six still held. First-pass yield is 75%. Accepted so far is 90%. If each recovered item required four minutes at a separate bench, that consumed at least 72 bench minutes. Compare that load to available staff time before promising another lot. Do not treat held parts as good or calculate a cavity-specific rate without its starts.
+Fictional run — 120 starts, 90 first-pass good, 18 more accepted after rework, six scrapped and six still held. First-pass yield is 75%. Accepted so far is 90%. If each recovered item required four minutes at a separate bench, that consumed at least 72 bench minutes. With one hour left, one bench can handle at most 15 such repairs before retesting. Compare that load to available staff time before promising another lot. Do not treat held parts as good or calculate a cavity-specific rate without its starts.
 
 ## Keep the failure visible
 
@@ -28,4 +28,4 @@ First-pass result / correction and authority / retest / final disposition
 Last known good / material held / owner / restart criterion and result
 ```
 
-Track accepted output per elapsed hour and the slowest occupied station. Include planned stops, changeovers, inspection, rework and shared staff once. A short burst with extra technicians gives an upper bound for that setup. Check a representative interval before extrapolating to a normal shift.
+Track accepted output per elapsed hour and the slowest occupied station. Include planned stops, changeovers, inspection, rework and shared staff once. A short burst with extra technicians is one observation under those staffing conditions. Check a representative interval before extrapolating to a normal shift.

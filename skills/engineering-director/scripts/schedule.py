@@ -38,8 +38,12 @@ def validate(plan):
 
     graph = {}
     for name, task in tasks.items():
-        if not isinstance(task, dict) or task.keys() - {"after", "duration", "slots"}:
-            raise ValueError(f"{name} accepts only duration, after and slots")
+        if not isinstance(task, dict) or task.keys() - {"after", "duration", "slots", "resource"}:
+            raise ValueError(f"{name} accepts only duration, after, slots and resource")
+        if "resource" in task:
+            resource = task["resource"]
+            if not isinstance(resource, str) or not resource.strip() or resource.strip() != resource:
+                raise ValueError(f"{name} resource requires a nonempty name without outer spaces")
         hours(task.get("duration"), f"{name} duration")
         deps = task.get("after", [])
         if (not isinstance(deps, list) or any(not isinstance(d, str) or d not in tasks for d in deps)
@@ -101,12 +105,28 @@ def simulate(plan, order, changes):
     }
 
 
+def check_capacity(plan, label, rows):
+    """Reject overlaps rather than assume an ordering for an exclusive resource."""
+    usage = {}
+    for name, row in rows.items():
+        resource = plan["tasks"][name].get("resource")
+        if resource and row["finish"] is not None and row["duration"] > 0:
+            usage.setdefault(resource, []).append((row["start"], row["finish"], name))
+    for resource, intervals in usage.items():
+        intervals.sort()
+        for left, right in zip(intervals, intervals[1:]):
+            if right[0] < left[1]:
+                raise ValueError(f"{label}: overlap on {resource} between {left[2]} and {right[2]}. "
+                                 "Set explicit task order with after, then compare feasible plans.")
+
+
 def compare(plan):
     order = validate(plan)
     cases = {"baseline": {}, **plan.get("alternatives", {})}
     results = {key: simulate(plan, order, changes) for key, changes in cases.items()}
     baseline = results["baseline"]["finish"]
     for key, result in results.items():
+        check_capacity(plan, key, result["tasks"])
         finish = result["finish"]
         result["hours_saved"] = None if None in (baseline, finish) else baseline - finish
         result["tied_with"] = [other for other, r in results.items()

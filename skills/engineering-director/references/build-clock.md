@@ -1,6 +1,6 @@
 # Put the next build on a clock
 
-Use only what changes the decision. Start with the part, file or customer task that must work, who accepts it, where and by when. Translate dates to one time basis. Keep the shop's original cutoff and time zone visible.
+Use only what changes the decision. For parallel tasks identify the actual operator, bench and constrained equipment. Mark shared exclusive resources in the calculator and model their order. Start with the part, file or customer task that must work, who accepts it, where and by when. Translate dates to one time basis. Keep the shop's original cutoff and time zone visible.
 
 ## Walk the actual path
 
@@ -18,8 +18,8 @@ Use only what changes the decision. Start with the part, file or customer task t
 
 ## A shift handoff someone can use
 
-Fictional example. The front panel must arrive at the bench by 18:00 local. The carrier leaves at 15:00, transit takes two hours and receiving inspection takes 30 minutes. Packing and first-piece inspection require 45 minutes before pickup. The part must be ready by 14:15. The next carrier is tomorrow. Faster cutting helps only if finishing can also meet 14:15.
+Fictional example. The front panel must arrive at the bench by 18:00 local. The carrier leaves at 15:00, transit takes two hours and receiving inspection takes 30 minutes. Packing and first-piece inspection require 45 minutes before pickup. The part must be ready for inspection by 14:15. Reserve 15 minutes each for measurement, disposition and packing. Confirm the carrier accepts a handoff at departure. The next carrier is tomorrow. Faster cutting helps only if finishing can also meet 14:15.
 
-> Rev D panel, first piece only. Shop reports binding at the coated lip. Show the finished opening from datum A and the plug insertion with the actual collar. Design owns the disposition. If the correct sample or reading is missing at 14:15, hold the lot. Use the locally printed corner for today's reach study and keep coated fit open.
+> Rev D panel, first piece only. Shop reports binding at the coated lip. Show the finished opening from datum A and the plug insertion with the actual collar. Design owns the disposition. Shop needs the part by 14:15, the reading by 14:30 and written disposition by 14:45. On a miss, hold the lot and notify the packing lead. Use the locally printed corner for today's reach study and keep coated fit open.
 
 For software, replace a supplier slot with a review window or integration environment. Exercise a contract stub while waiting, preserve the rollback and repeat the same case against the live dependency when authorized. A stub establishes behavior only for its programmed responses.
