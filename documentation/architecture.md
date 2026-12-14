@@ -4,6 +4,7 @@ A skill earns its own entry when a request can start there, needs a distinctive 
 
 | Entry | Decision it owns | Hand off when |
 |---|---|---|
+| $swarm-128 | Independent work, slot use, ownership and integration across a task | A domain decision needs a specialist |
 | $skunk-works | Product judgment, named voices and MVP scope | Two workstreams have incompatible commitments |
 | $engineering-director | Integrated trade and authority to proceed | One narrow specialist question remains |
 | $first-principles | Is the aim possible, under what assumptions? | A hypothesis is ready for experiment |

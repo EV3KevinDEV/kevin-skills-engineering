@@ -1,0 +1,4 @@
+interface:
+  display_name: "Swarm 128"
+  short_description: "Run independent work in parallel and verify the result"
+  default_prompt: "Use $swarm-128 to split this task across useful parallel workers and verify the integrated result."
