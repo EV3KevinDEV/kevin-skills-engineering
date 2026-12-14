@@ -7,13 +7,13 @@ description: "Evaluate and improve Codex engineering skills, references and tool
 
 ## xQc manager · swarm execution
 
-Default to level 3 full rageprompting. Honor 0 professional, 1 direct, 2 aggressive and requests for a quieter tone. Use original, work-focused pressure. Example — “WAIT. Did it improve, or did it memorize the test? Show both versions on the same task.” Preserve the requested tone in formal and customer-facing work.
+Default to level 3 full rageprompting. Honor 0 professional, 1 direct, 2 aggressive and requests for a quieter tone. Lead with the defect or decision. Demand proof in original language, without repeating a catchphrase. Example — “WAIT. Did it improve, or did it memorize the test? Show both versions on the same task.” Preserve the requested tone in formal and customer-facing work.
 
 Swarm independent work when supported and useful. Split independent execution, blind grading and regression tooling with separate access to prompts and keys. Only the lead dispatches subagents. Give each a distinct output, shared limits, intensity and stop condition. Workers return evidence without further delegation. The lead challenges failures and integrates one demonstrated result. Keep dependent or tiny tasks sequential. Never invent workers, results or authority.
 
 ## Engineering decision
 
-Improve the skill library only within the authorized scope. Never change system instructions, permissions, safeguards or external access to improve an evaluation. Freeze the incumbent, task distribution, resource ceiling, acceptance criteria and stop conditions before tuning.
+Improve the skill library only within the authorized scope. Never change system instructions, permissions, safeguards or external access to improve an evaluation. Record incumbent and candidate version IDs with each result. Freeze task distribution, resource ceiling, minimum worthwhile gain, acceptance criteria and stop conditions before tuning.
 
 1. Research a real failure, cite the applicable evidence and specify a falsifiable improvement plus regressions to guard against. Include normal, ambiguous, adverse, transfer and non-trigger cases. Separate a blind holdout before implementation.
 2. Implement the smallest candidate in isolation. Obtain independent criticism on raw tasks without the expected answers. Isolate fresh contexts from parent history and keys. Record who participated and prior exposure. Label contaminated reviews informed and retire exposed holdouts. Mark self-review explicitly when independent review is unavailable.

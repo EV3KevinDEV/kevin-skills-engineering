@@ -8,14 +8,14 @@ Save the following UTF-8 CSV as `bom.csv`. Keep the header and field order.
 
 ```csv
 item,currency,per_unit,spares,pack,moq,pack_price
-module,USD,1,0,1,250,8
+dial,USD,1,0,10,150,60
 ```
 
 ```sh
-python scripts/cost.py bom.csv --qty 200 --currency USD --landed 90 --setup 900 --per-start 5 --yield-rate 0.90 --cap 1900
+python scripts/cost.py bom.csv --qty 120 --currency USD --landed 30 --setup 240 --per-start 4 --yield-rate 0.80 --cap 900
 ```
 
-Buying requires 250 modules, leaves 50 surplus and costs USD 2,090. Making requires 223 planned starts and costs USD 2,015. The positive `buy_minus_make` of USD 75 favors making on modeled cost. **Both exceed the cap.** Even the lower plan needs USD 115 in savings or extra budget. Check whether a smaller supplier minimum is available before committing.
+Buying requires 15 packs, leaves 30 surplus and costs USD 930. Making requires 150 planned starts and costs USD 840. The positive `buy_minus_make` of USD 90 favors making on modeled cost. Only the make plan fits the USD 900 cap. Check the effect of lower yield and availability of production time before committing.
 
 ## Pack and minimum order rules
 
@@ -27,7 +27,7 @@ This PowerShell example pipes a buy-only BOM through `-` for standard input.
 
 Each `item` must be unique. Consolidate identical orders before applying minimums. Use one three-letter uppercase currency code throughout. Use nonnegative plain decimals with a leading digit and at most 12 digits on each side of the point. Counts must be whole numbers.
 
-- `needed = qty × per_unit + spares`. Line spares apply once to the buy route only. For 100 deliverables plus 10 common finished spares use --qty 110 and zero line spares. Include any make-specific component allowance in its cost model. Here 40 good units need 84 pieces including four spares.
+- `needed = qty × per_unit + spares`. Line spares apply once to the buy route only. Include common finished spares in --qty and leave them out of line spares. Include any make-specific component allowance in its cost model. Here 40 good units need 84 pieces including four spares.
 - `packs = ceil(max(needed, moq) / pack)`. Both minimum order quantity and pack size are in pieces. Quantity, pieces per unit and pack size must be positive. The example orders four packs of 25, leaving 16 beyond the requested spares.
 - `pack_price` buys a whole pack. Use a pack size of one for singles. Add `--landed` once for all additional freight, duty, tax and other buy charges. Here the total is USD 92. Enter 0 for confirmed zero charges.
 - Provide all three make flags together. Plan `ceil(qty / yield_rate)` starts at a yield greater than zero and at most one. Charge setup once plus the full variable cost of every start, including any materials. The buy BOM never rolls into make.
