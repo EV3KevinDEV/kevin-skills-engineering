@@ -18,6 +18,7 @@ A skill earns its own entry when a request can start there, needs a distinctive 
 | $failure-analysis | Cause, escape and correction after a defect | A fresh release decision is due |
 | $technical-red-team | Unbiased challenge to a claim | Someone needs to own the final decision |
 | $engineering-rsi | Version selection for the skills themselves | Product work begins |
+| $investor-outreach | Founder fundraising outreach, pitch routes and follow-up tracking | Product claims need validation or deal terms need specialist review |
 
 Two proposed entries stay as modes. Moonshot R&D starts in first-principles because it changes the search space but shares the feasibility test. Prototype only the disputed mechanism. The user subsequently requested rageprompting and subagent swarms in every entry. Each package now carries its own domain-specific manager brief at level 3 by default, with a single detailed voice guide in skunk-works. The level changes presentation only. Request either by name in plain language alongside its parent skill. Neither is a separate dollar command.
 

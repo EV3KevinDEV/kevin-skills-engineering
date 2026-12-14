@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investor Outreach"
+  short_description: "Find investors, prepare pitches and track follow-ups"
+  default_prompt: "Use $investor-outreach to shortlist relevant investors and prepare personalized emails for my review."
