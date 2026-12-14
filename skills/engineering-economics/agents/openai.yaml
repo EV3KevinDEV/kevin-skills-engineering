@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Economics"
+  short_description: "Forecast BOM, delivery and lifecycle costs"
+  default_prompt: "Use $engineering-economics to compare total cash and per-good-unit cost for these options."

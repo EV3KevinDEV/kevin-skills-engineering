@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design for Manufacturing"
+  short_description: "Check tolerances, assembly and scale-up before tooling"
+  default_prompt: "Use $design-for-manufacturing to check fit and inspection access before committing to tooling."

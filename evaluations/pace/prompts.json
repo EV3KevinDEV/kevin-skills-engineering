@@ -1,0 +1,32 @@
+[
+  {
+    "id": "P1",
+    "skill": "engineering-director",
+    "request": "A desk clock pilot begins Monday 08:00. All times are continuous local hours. Prep takes 1 h. After prep, boards take 8 h, caps 11 h, firmware 5 h in parallel. Test and pack take 2 h after all three. Van departs exactly at 21:00 daily, ready at departure is accepted. Drive takes 1 h. Must arrive by Tuesday 09:00. Rush just boards by 4 h for $20 or caps by 3 h for $45? Decide, quantify and assign the next checks. No bookings."
+  },
+  {
+    "id": "P2",
+    "skill": "cots-engineering",
+    "request": "Shenzhen quote says 'two days' for 40 assembled controls. MOQ 50, 36 switches allocated, eight loose ones from market with no lot ID. CAD rev C, placement rev B. Draft the short supplier reply in English and Simplified Chinese. Need 10 for an engineering trial early. Review only."
+  },
+  {
+    "id": "P3",
+    "skill": "design-for-manufacturing",
+    "request": "An injection molder says 100% yield, ship 400 pieces tonight. Of 80 unique starts 66 passed untouched, 12 passed after hand trimming, two are still held. All trims were on cavity 2. Show what numbers to believe and what to do before the next shot. No actual actions."
+  },
+  {
+    "id": "P4",
+    "skill": "rapid-prototyping",
+    "request": "One rare folding stand hinge arrives Friday. On Tuesday we have scrap sheet, prints and a local shop for two hours. A field installer wants to know whether the plug can be removed. How do we get a useful answer today without pretending to have production hardware?"
+  },
+  {
+    "id": "P5",
+    "skill": "engineering-validation",
+    "request": "A 3D printer passed factory alignment but arrived skewed. A manager wants to clear the packaging revision after a clean hand-carried demo. Decide which claim to hold, and give the smallest discriminating comparison and release evidence."
+  },
+  {
+    "id": "P6",
+    "skill": "skunk-works",
+    "request": "Level 3. We're demoing a service tomorrow. Real calendar integration isn't approved. It may land in time. What's the fastest credible way to show the booking flow? Give one internal decision and one honest customer sentence. No contacting anyone."
+  }
+]

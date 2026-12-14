@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rapid Prototyping"
+  short_description: "Plan minimum experiments for uncertain concepts"
+  default_prompt: "Use $rapid-prototyping to design a one-day comparison for the riskiest assumption."

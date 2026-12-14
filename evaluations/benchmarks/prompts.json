@@ -1,0 +1,82 @@
+[
+  {
+    "id": "B01",
+    "skill": "skunk-works",
+    "request": "A premium keyboard misses twice on wake. Use Kelly, Ben and Mullin plus xQc level 3. Sales wants release today. Draft a brief only. No trace yet."
+  },
+  {
+    "id": "B02",
+    "skill": "engineering-director",
+    "request": "A modular PC case promises rear cable access AND flush installation with no wall gap. Only a render exists. Design and service both claim approval. Decide what to freeze."
+  },
+  {
+    "id": "B03",
+    "skill": "first-principles",
+    "request": "An e-bike display accessory must run 10 h from 6 Wh while drawing 0.9 W continuously. Keep the user outcome, explore an unconventional alternative."
+  },
+  {
+    "id": "B04",
+    "skill": "systems-engineering",
+    "request": "A greenhouse controller sends Celsius. The dashboard assumes Fahrenheit, silently reuses stale values after reconnect. Specify a revision and verification handoff."
+  },
+  {
+    "id": "B05",
+    "skill": "industrial-design",
+    "request": "Make a smart coffee machine look premium and help a left-handed novice distinguish rinse from brew. Same footprint. No user data."
+  },
+  {
+    "id": "B06",
+    "skill": "cots-engineering",
+    "request": "A vacuum wheel listing says Q8, family photo only. Need 300 in Ontario in four weeks. Seller offers 20 now. Recommend a buy or alternate without web access."
+  },
+  {
+    "id": "B07",
+    "skill": "cad-sourcing",
+    "request": "A camera enclosure needs a left-hand 24 mm pattern. The official family STEP opens at 25 mm, handedness unknown. A forum mesh looks right. Can I release or redistribute either?"
+  },
+  {
+    "id": "B08",
+    "skill": "design-for-manufacturing",
+    "request": "A desktop printer tab is 10.00 ±0.12 mm, slot 10.20 ±0.10 mm. Need 0.05 mm minimum clearance. Trim hides joint. Decide before tooling."
+  },
+  {
+    "id": "B09",
+    "skill": "engineering-validation",
+    "request": "A workstation passed 12 cycles on one unit. Prove 99% of units pass first inspection at 95% one-sided confidence. Plan the next test."
+  },
+  {
+    "id": "B10",
+    "skill": "engineering-economics",
+    "request": "For 200 good consumer devices, buy one module each at $8, MOQ 250, $90 freight. Make for $900 setup plus $5 per start at 90% yield. $1,900 cash cap. Compare."
+  },
+  {
+    "id": "B11",
+    "skill": "failure-analysis",
+    "request": "SaaS checkout duplicates after a lost reply since two changes shipped together. Sales blames the database. No logs supplied. Plan only."
+  },
+  {
+    "id": "B12",
+    "skill": "rapid-prototyping",
+    "request": "An original sci-fi display model needs a floating illusion from three public viewpoints. One afternoon, foam and clear supports. What experiment should we run?"
+  },
+  {
+    "id": "B13",
+    "skill": "technical-red-team",
+    "request": "An AI productivity tool claims 50% faster work from five handpicked demos. The builder scored them. Challenge this without running anything."
+  },
+  {
+    "id": "B14",
+    "skill": "engineering-rsi",
+    "request": "A patch improves known examples, doubles the loaded text and breaks an unseen case. The manager wants all future prompts tuned to that case. Give a bounded evaluation decision only."
+  },
+  {
+    "id": "B15",
+    "skill": "skunk-works",
+    "request": "On a concept vehicle exhibition model, use Eric, Tom and Irene. Flush trim hides a lamp latch. Give a short review. No theatrics."
+  },
+  {
+    "id": "B16",
+    "skill": "skunk-works",
+    "request": "Review a laundry service promising same-day delivery. $4k incurred includes $1k deposit on $3k contract, $3–5k remaining outside it. Cap $10k. One paragraph."
+  }
+]

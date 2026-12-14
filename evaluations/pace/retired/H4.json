@@ -1,0 +1,5 @@
+{
+  "id": "H4",
+  "skill": "systems-engineering",
+  "request": "Borrow first-article inspection from manufacturing for our museum's catalog migration. Give the curator a short release recommendation. Review only, don't touch the catalog. The first public batch must include C01 and is capped at four records. Private previews have no cap. Each record may be published only once. Links resolve only within the same public batch, even when the target already exists. The importer reports success on broken links and publication can't be undone. The complete link list is C01 to C02, C02 to C01, C03 to C02, C03 to C04, C04 to C05, C06 to C07 and C07 to C06. We need all seven records and all links intact eventually. Can we start today? Give the smallest workable change and the evidence you'd require before release."
+}

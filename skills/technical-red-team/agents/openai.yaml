@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Red Team"
+  short_description: "Challenge engineering claims with falsifiable tests"
+  default_prompt: "Use $technical-red-team to challenge the strongest claim and propose a decisive countertest."

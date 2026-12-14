@@ -1,0 +1,4 @@
+interface:
+  display_name: "CAD Sourcing"
+  short_description: "Verify purchased geometry, configurations and rights"
+  default_prompt: "Use $cad-sourcing to assess this model against the selected part and state allowed uses."

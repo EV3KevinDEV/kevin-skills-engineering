@@ -1,0 +1,4 @@
+interface:
+  display_name: "First Principles"
+  short_description: "Bound feasibility and explore unconventional concepts"
+  default_prompt: "Use $first-principles to derive the limiting bound and propose a test for a novel alternative."

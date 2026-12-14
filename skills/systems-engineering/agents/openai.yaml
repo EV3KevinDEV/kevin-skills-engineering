@@ -1,0 +1,4 @@
+interface:
+  display_name: "Systems Engineering"
+  short_description: "Trace requirements, interfaces and integration risks"
+  default_prompt: "Use $systems-engineering to trace this requirement to an interface contract and a verification case."

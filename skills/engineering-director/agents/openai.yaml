@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Director"
+  short_description: "Resolve competing engineering decisions across teams"
+  default_prompt: "Use $engineering-director to resolve the design and service conflict before we freeze this revision."

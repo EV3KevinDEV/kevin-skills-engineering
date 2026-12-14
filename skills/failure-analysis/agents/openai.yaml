@@ -1,0 +1,4 @@
+interface:
+  display_name: "Failure Analysis"
+  short_description: "Isolate defects and verify corrective actions"
+  default_prompt: "Use $failure-analysis to isolate the first divergence and propose a discriminating test."
