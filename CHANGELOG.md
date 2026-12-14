@@ -1,5 +1,10 @@
 # Change log
 
+## Investor outreach · 2026-12-14
+
+- Added a fifteenth skill for [investor discovery and founder outreach](README.md#find-and-email-investors) with four example prompts. It separates email, form and introduction routes, checks for prior contact and supports authorized sends through connected mail.
+- Added a local SQLite tracker for duplicate prevention, opt-outs, pending sends, receipts and follow-up reviews. [Offline checks](evaluations/results/outreach.md) use fictional contacts.
+
 ## Factory handoffs and delivery decisions · 2026-12-14
 
 - Updated all 14 skills with practical ways to test a change earlier, coordinate suppliers and protect the next build. Kept level 3 as the default. Added [six prompts](README.md#move-a-build-faster) for a total of 37.

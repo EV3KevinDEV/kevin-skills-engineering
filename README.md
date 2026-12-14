@@ -2,7 +2,7 @@
 
 [Install](documentation/installation.md) · [Find a skill](#find-the-right-skill) · [Faster builds](#move-a-build-faster) · [Swarms](#direct-a-swarm) · [xQc levels](#choose-the-xqc-intensity) · [Named voices](#call-the-skunk-works-panel) · [Test results](evaluations/pace/report.md)
 
-**14 Codex skills and 37 copy-ready prompts for civilian product development.** Start with `$engineering-director` when several teams need to agree, `$skunk-works` for a product review, or a [specialist](#find-the-right-skill) for one focused decision.
+**15 Codex skills and 41 copy-ready prompts for civilian product development and founder outreach.** Start with `$engineering-director` when several teams need to agree, `$skunk-works` for a product review, or a [specialist](#find-the-right-skill) for one focused decision.
 
 Every skill defaults to **level 3 xQc-inspired rageprompting**. Just name the skill and give it the problem. Choose 0 for professional, 1 for direct or 2 for aggressive. Intensity changes how the manager challenges the work. It never changes the evidence required or grants permission to act.
 
@@ -56,6 +56,7 @@ what changed. What can I approve on paper, and what still needs a sample?
 | [$failure-analysis](skills/failure-analysis/SKILL.md) | Containment, isolation and verified corrective action | [Investigate a recurring defect](#investigate-a-recurring-defect) |
 | [$technical-red-team](skills/technical-red-team/SKILL.md) | Independent engineering challenge or disclosed self-review | [Challenge a performance claim](#challenge-a-performance-claim) |
 | [$engineering-rsi](skills/engineering-rsi/SKILL.md) | Bounded skill evaluation, regression and version selection | [Decide whether to promote a revision](#decide-whether-to-promote-a-revision) |
+| [$investor-outreach](skills/investor-outreach/SKILL.md) | Find relevant investors, verify pitch routes, draft messages and track approved sends | [Find investors for a prototype](#find-investors-for-a-prototype) |
 
 ## Move a build faster
 
@@ -418,6 +419,48 @@ five examples chosen and scored by its builder. Challenge the strongest
 version of that claim. State your role in producing or scoring the evidence.
 Include corrections, retries and quality in a fair comparison. What result
 would make you withdraw the objection? Do not run the study.
+```
+
+## Find and email investors
+
+Use these prompts in sequence or independently. Replace the fictional company details before outreach. The level 3 manager challenges the shortlist internally. Investor messages stay professional. Research can run without a mailbox. Mailbox operations require a connected account. The [private tracker](skills/investor-outreach/references/mail.md) runs on demand and keeps contact records outside this repository.
+
+### Find investors for a prototype
+
+```text
+$investor-outreach We build inspection hardware for US machine shops.
+We have a working prototype and two unpaid trials. We’re based in
+California and raising a $900k pre-seed round. Find up to 10 firms
+that could write $100k–$300k checks. Verify the best contact route
+on each firm's website, flag conflicts and rank the strongest five.
+Research only.
+```
+
+### Prepare personalized drafts
+
+```text
+$investor-outreach Use my shortlist and approved one-pager. Write
+individual messages for the top three verified pitch inboxes, each
+under 120 words. Save them in my founder Gmail drafts. Put form-only
+answers here for review. Do not send or submit anything.
+```
+
+### Send a reviewed batch
+
+```text
+$investor-outreach Send only the unchanged drafts numbered 1 and 3
+in the review I just approved, from the same founder account. Skip
+anyone already contacted. Flag any changed recipient, body or file.
+Record a follow-up review date seven days later. No automatic follow-up.
+```
+
+### Reconcile replies and follow-ups
+
+```text
+$investor-outreach Check our campaign threads and private tracker.
+Separate interested replies, declines, bounces, opt-outs and silence.
+For due contacts with no reply, draft one short follow-up in the
+original thread. Report anything uncertain and send nothing.
 ```
 
 ## Improve the skills
