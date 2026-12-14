@@ -1,5 +1,10 @@
 # Change log
 
+## Swarm 128 · 2026-12-14
+
+- Added [parallel execution](README.md#run-a-bounded-swarm) with one integrator, bounded dispatch and a solo fallback. Added three examples for 44 total across 16 skills.
+- Added a preview-first global preference helper with revision checks and undo. [Setup](skills/swarm-128/references/setup.md) separates future-session guidance from concurrency settings and individual goals.
+
 ## Investor outreach · 2026-12-14
 
 - Added a fifteenth skill for [investor discovery and founder outreach](README.md#find-and-email-investors) with four example prompts. It separates email, form and introduction routes, checks for prior contact and supports authorized sends through connected mail.

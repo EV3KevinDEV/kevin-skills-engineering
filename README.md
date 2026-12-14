@@ -2,7 +2,7 @@
 
 [Install](documentation/installation.md) · [Find a skill](#find-the-right-skill) · [Faster builds](#move-a-build-faster) · [Swarms](#direct-a-swarm) · [xQc levels](#choose-the-xqc-intensity) · [Named voices](#call-the-skunk-works-panel) · [Test results](evaluations/pace/report.md)
 
-**15 Codex skills and 41 copy-ready prompts for civilian product development and founder outreach.** Start with `$engineering-director` when several teams need to agree, `$skunk-works` for a product review, or a [specialist](#find-the-right-skill) for one focused decision.
+**16 Codex skills and 44 copy-ready prompts for civilian product development and founder outreach.** Start with `$swarm-128` for parallel execution, `$engineering-director` when several teams need to agree, `$skunk-works` for a product review, or a [specialist](#find-the-right-skill) for one focused decision.
 
 Every skill defaults to **level 3 xQc-inspired rageprompting**. Just name the skill and give it the problem. Choose 0 for professional, 1 for direct or 2 for aggressive. Intensity changes how the manager challenges the work. It never changes the evidence required or grants permission to act.
 
@@ -42,6 +42,7 @@ what changed. What can I approve on paper, and what still needs a sample?
 
 | Skill | Use it for | Jump to a prompt |
 |---|---|---|
+| [$swarm-128](skills/swarm-128/SKILL.md) | Run independent work in parallel, integrate and verify the result | [Run a bounded swarm](#run-a-bounded-swarm) |
 | [$engineering-director](skills/engineering-director/SKILL.md) | Cross-team tradeoffs, specialist routing and one integrated decision | [Decide whether to release](#decide-whether-to-release) |
 | [$skunk-works](skills/skunk-works/SKILL.md) | Product leadership, simplification and seven selectable perspectives | [Run a seven-voice design review](#run-a-seven-voice-design-review) |
 | [$first-principles](skills/first-principles/SKILL.md) | Feasibility limits, requirement challenges and ambitious civilian concepts | [Check an impossible energy target](#check-an-impossible-energy-target) |
@@ -134,6 +135,36 @@ time-zone assumption. Do not authorize tool changes.
 ## Direct a swarm
 
 Use a swarm when workers can answer different questions from the same revision. The lead alone dispatches workers, verifies findings and owns the final decision. If workers are unavailable, ask for a solo assessment with that limitation stated.
+
+### Run a bounded swarm
+
+`$swarm-128` proactively dispatches useful independent work up to 128 concurrent workers, subject to available slots and your limits. It keeps one owner per edit and checks the integrated result. Three useful jobs need at most three workers. Installation leaves global settings untouched.
+
+```text
+$swarm-128 Review this prototype for the Friday demo. Check fit,
+cost, supplier timing and test coverage in parallel where possible.
+Use at most four workers. Recompute the tightest constraint and give
+me one go or hold decision with reasons. No orders or messages.
+```
+
+### Finish a large task in waves
+
+```text
+$swarm-128 Fix the failing tests in this checkout. Group failures by
+root cause, give each writer separate files and keep shared changes
+with the lead. Use more waves if capacity is limited. Run the full
+suite after integration. Leave a checkpoint if a dependency blocks us.
+```
+
+### Preview the persistent preference
+
+```text
+$swarm-128 Preview how to make useful parallel work the default on
+Windows. Identify my active global instructions and show what would
+be appended. Explain the worker limit separately. Do not edit files.
+```
+
+For a future-session default, explicitly ask to save the preference. For a higher thread limit, request that setting separately. The [Windows setup guide](skills/swarm-128/references/setup.md) covers custom homes, overrides, undo and persistent objectives. See the [isolated setup checks](evaluations/results/swarm-128.md).
 
 ### Design a premium keyboard
 
