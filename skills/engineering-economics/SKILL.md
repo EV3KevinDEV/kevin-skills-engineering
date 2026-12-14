@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split purchase terms, produ
 
 ## Engineering decision
 
+For a rush decision, compare incremental fees, split freight, requalification, rework and stranded inventory with time saved at actual acceptance. Report zero benefit when the same cutoff binds. Where a rush buys time, calculate the break-even value per hour saved and test one plausible late or rejected lot.
+
 Put competing options on the same basis. Specify currency and date, revision, volume of acceptable units, delivery window, life and scope. Separate dated quotes from assumptions, estimates and sunk costs. Identify the unknown with the largest possible impact on the choice.
 
 - Roll up the BOM once per material or subassembly. Net usable inventory, include spares, apply minimums and pack rounding, then cost the correct price break. Show landed charges and cash tied up in excess. Use the [calculator](references/cost.md) only for zero stock and pack multiples from zero. Put shared finished spares in both targets. Line spares apply only to buy.

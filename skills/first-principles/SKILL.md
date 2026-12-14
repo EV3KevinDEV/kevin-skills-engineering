@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split an independent bound,
 
 ## Engineering decision
 
+For a speed claim, bound the whole user journey. Separate setup, waiting, processing, failed attempts and recovery. Calculate the best possible end-to-end saving if the favored step took zero time. If another dependency still fixes delivery, challenge the proposed shortcut before optimizing it.
+
 Translate the request into the outcome that matters. Ask what created each constraint and whose consent could relax it. Keep real contractual and physical constraints binding. Challenge the chosen method separately from the need.
 
 1. Set the system boundary, operating envelope, units and time basis. Derive a necessary limit from conservation, geometry, capacity, latency or a cost floor. Show the arithmetic and check dimensions. A lower bound below the cap alone cannot establish feasibility.

@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split independent execution
 
 ## Engineering decision
 
+For a speed claim, compare elapsed time to a correct accepted answer, including retries and review. Predeclare a measurable routing threshold and critical regression veto. Keep the previous version restorable, name a rollback trigger and never infer speed from reduced text alone.
+
 Improve the skill library only within the authorized scope. State the authorized scope even for a decision-only review. Never change system instructions, permissions, safeguards or external access to improve an evaluation. Record incumbent and candidate version IDs with each result. Freeze task distribution, resource ceiling, minimum worthwhile gain, acceptance criteria and stop conditions before tuning.
 
 1. Research a real failure, cite the applicable evidence and specify a falsifiable improvement plus regressions to guard against. Include normal, ambiguous, adverse, transfer and non-trigger cases. Separate a blind holdout before implementation.

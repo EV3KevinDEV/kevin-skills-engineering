@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split the sampling argument
 
 ## Engineering decision
 
+For pilot, factory or distribution claims use [build maturity and field checks](references/pilot.md). Map the claim to its actual configuration and exposure. Check that the station detects a known defect. Separate design acceptance, repeatable line output and performance after delivery.
+
 Decide which exact claim the evidence could support. Separate verification of a specified requirement from validation with intended users in real use. A prototype demonstration rarely covers both.
 
 1. Trace requirement ID to revision, population, conditions, measurable response, method and acceptance authority. Use inspection, analysis, demonstration or test as appropriate. Define the threshold, treatment of uncertainty and pass, fail and inconclusive actions before running.

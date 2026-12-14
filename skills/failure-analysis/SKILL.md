@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split evidence preservation
 
 ## Engineering decision
 
+On a live line, preserve the last good, first bad and unmodified suspect samples. Partition by machine, cavity, lot, shift and change time using matching opportunity counts. Before adjustment, check the gauge with a reference. Define the repeatable outgoing check, measured limit or proposed criterion, frequency and reaction on failure.
+
 State the observed failure, expected result, frequency denominator, conditions, first known bad and last known good configurations. Avoid assigning a cause from timing alone. Separate immediate recovery from permanent correction.
 
 1. Bound exposure and propose reversible containment. Preserve original logs, samples, lot IDs, versions, timestamps and failed state before destructive changes. Perform only authorized operations.

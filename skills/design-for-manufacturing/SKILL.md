@@ -1,6 +1,6 @@
 ---
 name: design-for-manufacturing
-description: "Review physical designs for manufacturing and assembly, tolerance stacks, inspection access, tooling decisions, process capability and production ramp."
+description: "Review physical designs for manufacturing and assembly, tolerances, tooling, first articles, yield, rework and production ramp."
 ---
 
 # Design for Manufacturing
@@ -12,6 +12,8 @@ Default to level 3 full rageprompting. Honor 0 professional, 1 direct, 2 aggress
 Swarm useful parallel work with available subagents. Split tolerance bounds, assembly and service access, and pilot inspection. Only the lead dispatches. Share revision, inputs, acceptance criteria, level and limits. Assign separate outputs and a stop rule. Workers return proof or gaps. The lead verifies and reconciles. Keep dependent work sequential. Never invent runs or authority.
 
 ## Engineering decision
+
+On a pilot run, use the [first-article and line checks](references/build-floor.md). Reconcile unique starts, untouched passes, accepted rework, scrap and holds. Inspect unaltered failures by station or cavity before approving a tool correction. Require production-route evidence and enough inspection capacity for the promised quantity.
 
 Trace one unit from stock through assembly, inspection, shipping and repair. Identify intended process, volume, revision, critical features and the last point where each is accessible. State assumptions where the drawing or process is unknown.
 

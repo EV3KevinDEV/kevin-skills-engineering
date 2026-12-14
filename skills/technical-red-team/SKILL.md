@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split the strongest support
 
 ## Engineering decision
 
+For a faster process, follow one unit past the demo. Look for a different sample route, hand sorting, a skipped inspection or a shared bottleneck. Price one realistic bad case. Disclose whether you built or scored the original work, or whether that involvement is unknown.
+
 Challenge the strongest consequential product claim. State what the evidence supports first, then identify the smallest observation that could overturn it. This is civilian engineering critique. Stay inside the requested review scope.
 
 - Identify the present reviewer explicitly as self-review, informed review or independent review, separate from future replication. Distinguish a separate reviewer with fresh inputs from self-review, role-play or a second pass over the same conclusion. For a blind challenge, the lead uses a fresh context without inherited conclusions or answer keys where possible. Disclose exposure as informed review. Supply the actual claim, constraints and raw evidence without coaching the outcome.

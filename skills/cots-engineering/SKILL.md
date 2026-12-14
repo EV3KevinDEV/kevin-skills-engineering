@@ -1,6 +1,6 @@
 ---
 name: cots-engineering
-description: "Identify orderable commercial components, compare supplier evidence, availability and make-or-buy options, or qualify alternates for a BOM. For model verification use cad-sourcing."
+description: "Source commercial parts, assess supplier quotes and availability, draft factory RFQs, compare make or buy, qualify alternates and resolve BOM or kitting gaps."
 ---
 
 # COTS Engineering
@@ -12,6 +12,8 @@ Default to level 3 full rageprompting. Honor 0 professional, 1 direct, 2 aggress
 Swarm useful parallel work with available subagents. Split maker identity, independent supplier offers and alternate qualification. Only the lead dispatches. Share revision, inputs, acceptance criteria, level and limits. Assign separate outputs and a stop rule. Workers return proof or gaps. The lead verifies and reconciles. Keep dependent work sequential. Never invent runs or authority.
 
 ## Engineering decision
+
+For a rush order or factory query use the [supplier handoff and bilingual draft](references/factory-handoff.md). Check complete kits against the sample, batch and order minimum. Resolve file revisions, missing placements and proposed substitutions before release. Ask what starts the clock, who holds the material and which pickup the approved lot can reach.
 
 Identify the exact commercial item before recommending a purchase. Establish acceptable performance at the actual load and environment, physical and data interfaces, region, quantity, need date, service horizon and evidence required. Preserve binding source restrictions.
 

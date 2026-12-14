@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split configuration and dra
 
 ## Engineering decision
 
+When a shop changes a feature, overlay the proposed manufacturing file against the released revision in the same datum frame. Mark the altered regions, consumed clearance, affected mates and measurements to repeat on the first part. Keep a provisional surrogate separate from cutting or drilling authority.
+
 Identify the ordered configuration and intended use first. Match manufacturer, exact code, handedness, options, revision and assembly state. Prefer a maker portal linked from the product page. Trace catalog publisher and original file provenance. A convincing render establishes no dimension.
 
 - Before acquisition check access and terms for this channel, commercial use, retention, modification, external processing and redistribution. Respect authentication and permissions. Avoid accepting terms or sharing personal or project data without authority. Use an allowed direct download only when available and in scope. Otherwise cite the source page, access limitation and next legitimate step.

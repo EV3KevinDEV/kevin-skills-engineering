@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split form alternatives, fi
 
 ## Engineering decision
 
+For a finish sign-off, compare the approved sample with parts from the intended tool, line and finishing route. Mark visible zones, viewing distance, lighting and acceptable and reject examples at the boundary. Price any hidden polishing or sorting. A hand-finished show sample cannot promise production yield.
+
 Start at the first encounter. Name the user, environment, task, desired visual character, existing cues and physical envelope. Keep the user's taste separate from evidence of usability. A styling brief alone need not trigger a full product review.
 
 1. Convert subjective intent into an observable relationship such as silhouette, edge continuity, hierarchy, seam location or a tactile difference. Compare at least two genuinely different arrangements for an open design choice. Preserve recognizable features the user values.

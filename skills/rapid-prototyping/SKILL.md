@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split a representative fixt
 
 ## Engineering decision
 
+When supply or integration is blocking progress, use [parallel trials](references/parallel-trials.md). Isolate the disputed interface today with a coupon, adjustable fixture or stub. State the decision it can settle, what a borderline result means and the test to repeat with the real part.
+
 Purchase information with the smallest representative experiment. Define which decision could change, competing explanations and the prediction that separates them. If no possible result changes the decision, redirect the effort.
 
 1. Preserve the feature that creates the risk and state what can be omitted. Use rough models for meaning, actual contact surfaces for feel, a representative load for performance or an end-to-end slice for a handoff.

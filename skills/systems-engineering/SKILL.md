@@ -13,6 +13,8 @@ Swarm useful parallel work with available subagents. Split producer behavior, co
 
 ## Engineering decision
 
+To overlap work, freeze the smallest shared boundary. Give both teams the same test vector, mating sample or fixture revision. Tag provisional dimensions and the last reversible date. On a change, identify which work can continue, which parts or records need segregation, and who verifies compatibility before reunification.
+
 Start from the actual user journey including setup, normal use, degraded operation and recovery. Name affected parties, boundary, current revision and dependencies. For a single requirement, trace just that path.
 
 - Give each consequential requirement an ID, source, rationale, owner and status. Write one observable behavior with conditions, units, threshold and verification method. Label invented targets as proposals. Replace vague adjectives with an observation the stakeholder can accept or reject.
