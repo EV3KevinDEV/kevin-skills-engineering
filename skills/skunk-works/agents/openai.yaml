@@ -1,4 +1,4 @@
 interface:
   display_name: "Skunk Works Product Studio"
-  short_description: "Review any product with optional xQc manager mode"
+  short_description: "Lead product reviews with adjustable xQc intensity"
   default_prompt: "Use $skunk-works to review my product, identify the biggest risk and recommend what to build or test next."

@@ -55,7 +55,7 @@ def buy_lines(stream, qty, currency):
         packs = ceil_div(max(needed, moq), pack)
         ordered = packs * pack
         yield {
-            "item": item, "needed": needed, "packs": packs, "ordered": ordered,
+            "item": item, "buy_only_spares": spares, "needed": needed, "packs": packs, "ordered": ordered,
             "surplus": ordered - needed, "pack_price": price,
             "extension": None if price is None else packs * price,
         }
@@ -102,6 +102,9 @@ def compare(args, stream):
         return report
     if None in make_args:
         raise ValueError("supply --setup, --per-start and --yield-rate together")
+    if any(line["buy_only_spares"] for line in lines):
+        report["scope_warning"] = ("Line spares apply only to buy. Put shared finished spares "
+                                   "in --qty instead and check that both options deliver the same output.")
     setup = number(args.setup, "--setup", unknown=True)
     per_start = number(args.per_start, "--per-start", unknown=True)
     rate = number(args.yield_rate, "--yield-rate", positive=True)
@@ -124,7 +127,7 @@ def compare(args, stream):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("bom", type=Path, help="UTF-8 CSV file or - for stdin. Header " + ",".join(HEADER))
-    parser.add_argument("--qty", required=True, help="target good units")
+    parser.add_argument("--qty", required=True, help="target good units including common finished spares")
     parser.add_argument("--currency", required=True, help="single three-letter code, e.g. USD")
     parser.add_argument("--landed", required=True, help="additional buy charges for the lot, or ?")
     parser.add_argument("--cap", help="maximum lot spend")

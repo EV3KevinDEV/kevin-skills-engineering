@@ -1,0 +1,18 @@
+# Independent technical review
+
+Reviewed all 14 packages, their interface files and references. Ran the economics script on synthetic inputs through standard input. No evaluation materials were opened. Paths below are relative to the reviewed skills directory.
+
+## High priority
+
+1. **Forecast can omit a deposit.** `skunk-works/SKILL.md` principle 7 counts only unpaid future commitments. With $4,000 incurred and paid, $2,000 committed future work including a $1,000 deposit, and $3,000 uncommitted, this gives $8,000. Completion cost is $9,000. Cash still due is $4,000. Count all committed future work once, then reconcile prepayments and unpaid invoices separately as in `engineering-economics`.
+2. **Different deliverables can flip a purchasing decision.** `engineering-economics/scripts/cost.py` lines 54, 111 and 119 charge line spares to buy and compare against make for the target quantity alone. Running CSV row `module,USD,1,10,1,0,1` with `--qty 100 --currency USD --landed 0 --setup 0 --per-start 1.05 --yield-rate 1 --cap 107` returned $110 to buy versus $105 to make, with make within budget. If both owe ten spare finished modules, use 110 as the common target and zero line spares. Make costs $115.50, buy wins and both exceed budget. Label line spares as buy-only and warn when comparing with make. Avoid automatically transferring component spares to make.
+3. **An agent can inherit the answer it is supposed to challenge.** `engineering-rsi/SKILL.md` steps 1–2, `references/evaluate.md` and `technical-red-team/SKILL.md` ask for fresh or blind work. Hiding keys from a new brief cannot undo inherited history. Require fresh contexts without author reasoning or keys, separate role access and an exposure check. Mark contaminated work as informed review and retire exposed holdouts.
+4. **Reproduction exception is easy to miss.** `failure-analysis/SKILL.md` step 4 unconditionally requires failure on the old case. The safe alternative appears only in `references/isolate.md`, loaded for confounded or intermittent failures. Put the exception in the main step for every failure. When direct reproduction risks harm, use retained evidence or a safe surrogate and explicitly limit the conclusion.
+
+## Medium priority
+
+5. **Nested delegation can multiply work.** All 14 opening sections encourage swarming. A delegated red-team reviewer also receives a request for another fresh reviewer. Reserve dispatch and integration for one lead, use bounded leaf assignments by default and pass a shared resource limit and stop condition. Distinguish skill consultation from an actual worker.
+6. **Ordering convention can invalidate the modeled lot.** `cots-engineering/references/supplier.md` recognizes stock and multiples starting from the minimum. `engineering-economics/references/cost.md` models zero stock and packs from zero. Demand 11, minimum 10, then increments of 6 requires 16. Encoding the increment as a pack returns 12. Explicitly bypass this calculator when supplier terms, available stock or a different price basis invalidate its assumptions.
+7. **Manager defaults disagree.** `skunk-works/agents/openai.yaml` and `engineering-director/references/routing.md` describe xQc mode as optional while every skill defaults to level 3. Align discovery text with the actual default and pass the user's selected intensity to every contributor. Keep the chosen tone out of formal deliverables unless requested.
+
+Both published calculator examples reproduced exactly. With an unknown pack price, $90 known charges and a $70 cap, totals and comparison stayed unknown while the buy cap correctly failed. The zero-failure sample-size example also checks out for its stated model.

@@ -71,6 +71,15 @@ class CostTests(unittest.TestCase):
         self.assertIsNone(r["make"]["headroom"])
         self.assertIsNone(r["buy_minus_make"])
 
+    def test_spare_scope_can_reverse_ranking(self):
+        flags = ("--setup", "0", "--per-start", "1.05", "--yield-rate", "1", "--cap", "107")
+        r = self.run_cost("unit,USD,1,10,1,0,1", qty="100", landed="0", extra=flags)
+        self.assertIn("scope_warning", r)
+        self.assertEqual(r["buy"]["lines"][0]["buy_only_spares"], 10)
+        r = self.run_cost("unit,USD,1,0,1,0,1", qty="110", landed="0", extra=flags)
+        self.assertEqual(r["buy_minus_make"], "-5.50")
+        self.assertEqual([r[k]["cap_status"] for k in ("buy", "make")], ["over", "over"])
+
     def test_bad_boms_fail_before_reporting(self):
         for rows, error in [
             ("", "at least one item"), (MODULE * 2, "unique"),

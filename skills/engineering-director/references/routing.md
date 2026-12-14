@@ -4,7 +4,7 @@ Use the installed packages when available. For a missing package, answer within 
 
 | Question | Owner | Return |
 |---|---|---|
-| Does the user need it? Who decides? | $skunk-works | Simplest useful release and leadership judgment, optional xQc |
+| Does the user need it? Who decides? | $skunk-works | Simplest useful release and leadership judgment, adjustable xQc intensity |
 | Can it work at all? | $first-principles | Bound, disputed premise and unconventional route |
 | How to find out cheaply? | $rapid-prototyping | Discriminating trial and limits |
 | What must connect? | $systems-engineering | Acceptance, interface, migration and test impact |

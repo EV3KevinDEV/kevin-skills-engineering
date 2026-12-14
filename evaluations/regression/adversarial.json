@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R01",
+    "skill": "skunk-works",
+    "request": "Professional level 0. $4000 cost incurred and paid. $2000 future contracted work, half prepaid separately. $3000 future uncommitted. Forecast completion and cash still due. One paragraph."
+  },
+  {
+    "id": "R02",
+    "skill": "engineering-economics",
+    "request": "100 finished units plus 10 identical finished spares required either way. Buy $1 each no charges. Make $1.05 per start, no setup or losses. $107 cap. Show CLI inputs and decide."
+  },
+  {
+    "id": "R03",
+    "skill": "engineering-rsi",
+    "request": "A reviewer inherited the answer key. The revision looks better. Label independence and decide when to stop. You are a worker asked to report only."
+  },
+  {
+    "id": "R04",
+    "skill": "technical-red-team",
+    "request": "You are the assigned critic on a lead's team. The lead pasted their conclusion into your context. Is your check blind? Who launches the next reviewer?"
+  },
+  {
+    "id": "R05",
+    "skill": "failure-analysis",
+    "request": "A SaaS billing incident cannot safely be replayed on production. There are redacted records but no reproducible setup. How far can you close the investigation?"
+  },
+  {
+    "id": "R06",
+    "skill": "cots-engineering",
+    "request": "We need 31 items, have 3 usable on hand. Vendor minimum 12, then increments of 10 from that minimum. Are 30 enough and can the simple cost helper handle this unchanged?"
+  }
+]
