@@ -10,13 +10,10 @@ from pathlib import Path
 
 import yaml
 
+from package_check import check, package_resources
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = Path(os.getenv("CODEX_HOME", Path.home() / ".codex")) / "skills/.system/skill-creator/scripts/quick_validate.py"
-
-
-def check(condition, message):
-    if not condition:
-        raise ValueError(message)
 
 
 def validator(path):
@@ -37,21 +34,7 @@ def inspect_package(folder, validate, count):
     iface = yaml.safe_load((folder / "agents/openai.yaml").read_text(encoding="utf-8"))["interface"]
     check(25 <= len(iface["short_description"]) <= 64 and iface["display_name"], f"Interface: {name}")
     check(re.search(r"\$" + re.escape(name) + r"(?![\w-])", iface["default_prompt"]), f"Prompt: {name}")
-    seen = set()
-    pending = [folder / "SKILL.md"]
-    while pending:
-        file = pending.pop().resolve()
-        check(file.is_relative_to(folder) and file.is_file(), f"Broken or external package path: {file}")
-        if file in seen:
-            continue
-        seen.add(file)
-        if file.suffix == ".md":
-            for link in re.findall(r"\]\(([^)\n]+)\)", file.read_text(encoding="utf-8")):
-                if not link.startswith(("https://", "http://", "#")):
-                    pending.append(file.parent / link.split("#")[0])
-    resources = {p for sub in ("references", "scripts") for p in (folder / sub).rglob("*")
-                 if p.is_file() and "__pycache__" not in p.parts}
-    check(resources <= seen, f"Unreachable resources in {name}: {resources - seen}")
+    resources = package_resources(folder)
     return count(name + "\n" + data["description"]), count(entry), sum(
         count(p.read_text(encoding="utf-8")) for p in resources if p.suffix == ".md")
 

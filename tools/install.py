@@ -7,6 +7,8 @@ import shutil
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from package_check import package_resources
+
 SOURCE = Path(__file__).resolve().parents[1] / "skills"
 # Exact Windows installation at f85f18e. Refuse to overwrite a modified copy.
 LEGACY = {
@@ -39,6 +41,13 @@ def install(target, backup=None, apply=False):
         expected = manifest(src)
         if "SKILL.md" not in expected or "agents/openai.yaml" not in expected:
             raise ValueError(f"Incomplete package: {src.name}")
+        resources = package_resources(src)
+        allowed = {"SKILL.md", "agents/openai.yaml"} | {
+            p.relative_to(src.resolve()).as_posix() for p in resources
+        }
+        extra = set(expected) - allowed
+        if extra:
+            raise ValueError(f"Unexpected files in {src.name}: {sorted(extra)}. Use a clean source.")
         dst = target / src.name
         if dst.is_symlink():
             raise ValueError(f"Review link manually: {dst}")

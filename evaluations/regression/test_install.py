@@ -26,6 +26,31 @@ class Installation(unittest.TestCase):
         self.assertEqual(install.install(self.target, apply=True), n)
         self.assertEqual(install.install(self.target, apply=True), 0)
 
+    def test_missing_nested_resource_prevents_install(self):
+        src = self.base / "package" / "sample"
+        (src / "agents").mkdir(parents=True)
+        (src / "references").mkdir()
+        (src / "agents/openai.yaml").write_text("interface: {}", encoding="utf-8")
+        (src / "SKILL.md").write_text("[Doc](references/info.md)", encoding="utf-8")
+        (src / "references/info.md").write_text("[Run](../scripts/missing.py)", encoding="utf-8")
+        with patch.object(install, "SOURCE", src.parent):
+            with self.assertRaisesRegex(ValueError, "missing.py"):
+                install.install(self.target, apply=True)
+        self.assertFalse(self.target.exists())
+
+    def test_unexpected_source_files_prevent_install(self):
+        src = self.base / "package" / "sample"
+        (src / "agents").mkdir(parents=True)
+        (src / "agents/openai.yaml").write_text("interface: {}", encoding="utf-8")
+        (src / "SKILL.md").write_text("example", encoding="utf-8")
+        (src / "notes.tmp").write_bytes(b"scratch")
+        (src / "scripts/__pycache__").mkdir(parents=True)
+        (src / "scripts/__pycache__/junk.pyc").write_bytes(b"cache")
+        with patch.object(install, "SOURCE", src.parent):
+            with self.assertRaisesRegex(ValueError, "Unexpected files"):
+                install.install(self.target, apply=True)
+        self.assertFalse(self.target.exists())
+
     def test_unexpected_drift_stops_before_writes(self):
         self.dest.mkdir(parents=True)
         (self.dest / "SKILL.md").write_bytes(b"local edit")
