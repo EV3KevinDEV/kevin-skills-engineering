@@ -1,15 +1,19 @@
 """Install reviewed packages into an explicit skills directory. Preview by default."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import tempfile
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from package_check import package_resources
 
 SOURCE = Path(__file__).resolve().parents[1] / "skills"
+# SHA-256 of raw skills/ blobs at 6e40c8b479f62e5be1052e17c8d52047e0c04bf7.
+PREVIOUS = json.loads(Path(__file__).with_name("skills-6e40c8b.json").read_text(encoding="utf-8"))
 # Exact Windows installation at f85f18e. Refuse to overwrite a modified copy.
 LEGACY = {
     "SKILL.md": "BC15EE0616F5211DB188CF9547F49869F31255E48D4941EE7A7C77717E93F37A",
@@ -20,14 +24,66 @@ LEGACY = {
 }
 
 
+def digest(content):
+    return hashlib.sha256(content).hexdigest().upper()
+
+
 def manifest(folder):
     result = {}
-    for p in [folder, *folder.rglob("*")]:
-        if p.is_symlink() or (getattr(p, "is_junction", lambda: False)()):
+    pending = [folder]
+    while pending:
+        p = pending.pop()
+        info = p.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
             raise ValueError(f"Review link manually: {p}")
-        if p.is_file():
-            result[p.relative_to(folder).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest().upper()
+        if stat.S_ISDIR(info.st_mode):
+            pending.extend(p.iterdir())
+        elif stat.S_ISREG(info.st_mode):
+            result[p.relative_to(folder).as_posix()] = digest(p.read_bytes())
+        else:
+            raise ValueError(f"Review special file manually: {p}")
     return result
+
+
+def verified_backup(backup, upgrades):
+    files = {f"{dst.name}/{rel}": (dst / rel, sig)
+             for dst, before in upgrades.items() for rel, sig in before.items()}
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(backup, "x", ZIP_DEFLATED) as archive:
+        for name, (path, _) in files.items():
+            archive.write(path, name)
+    with ZipFile(backup) as archive:
+        if sorted(archive.namelist()) != sorted(files) or any(
+                digest(archive.read(name)) != sig for name, (_, sig) in files.items()):
+            raise ValueError("Backup mismatch. No packages changed.")
+    print("Verified backup", backup)
+
+
+def require_unchanged(dst, before):
+    if manifest(dst) != before:
+        raise ValueError(f"Local change during installation at {dst}. Review the backup.")
+
+
+def upgrade(src, dst, before, expected):
+    require_unchanged(dst, before)
+    for rel, sig in expected.items():
+        if before.get(rel) == sig:
+            continue
+        path = dst / rel
+        content = (src / rel).read_bytes()
+        if digest(content) != sig:
+            raise ValueError(f"Source changed during installation: {src / rel}")
+        if rel not in before:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as new:
+                new.write(content)
+            continue
+        with tempfile.TemporaryDirectory(dir=path.parent) as staging:
+            replacement = Path(staging) / path.name
+            replacement.write_bytes(content)
+            if path.is_symlink() or digest(path.read_bytes()) != before[rel]:
+                raise ValueError(f"Local change during installation at {path}. Review the backup.")
+            os.replace(replacement, path)
 
 
 def install(target, backup=None, apply=False):
@@ -35,6 +91,7 @@ def install(target, backup=None, apply=False):
     if target.is_relative_to(SOURCE) or SOURCE.is_relative_to(target):
         raise ValueError("Choose a skills directory separate from the source")
     plans = []
+    upgrades = {}
     for src in sorted(SOURCE.iterdir()):
         if not src.is_dir():
             continue
@@ -55,41 +112,31 @@ def install(target, backup=None, apply=False):
             before = manifest(dst)
             if before == expected:
                 continue
-            if src.name != "skunk-works" or before != LEGACY or not set(LEGACY) <= set(expected):
+            known = before == PREVIOUS.get(src.name) or (src.name == "skunk-works" and before == LEGACY)
+            if not known or not before.keys() <= expected.keys():
                 raise ValueError(f"Local differences in {dst}. Reconcile manually, no files changed.")
-            if not backup or backup.exists() or backup.resolve().is_relative_to(target):
-                raise ValueError("Supply --backup with a new ZIP path outside the skills directory")
+            upgrades[dst] = before
             action = "upgrade"
         else:
             action = "add"
         plans.append((action, src, dst, expected))
+    if upgrades and (not backup or backup.suffix.lower() != ".zip" or backup.exists() or backup.is_symlink()
+                     or backup.resolve().is_relative_to(target) or backup.resolve().is_relative_to(SOURCE)):
+        raise ValueError("Supply --backup with a new ZIP path outside the source and target skills directories")
     print("Apply" if apply else "Preview", [(action, src.name) for action, src, _, _ in plans])
     if not apply or not plans:
         return len(plans)
-    old = target / "skunk-works"
-    if any(action == "upgrade" for action, *_ in plans):
-        backup.parent.mkdir(parents=True, exist_ok=True)
-        with ZipFile(backup, "x", ZIP_DEFLATED) as archive:
-            for rel in LEGACY:
-                archive.write(old / rel, "skunk-works/" + rel)
-        with ZipFile(backup) as archive:
-            if any(hashlib.sha256(archive.read("skunk-works/" + rel)).hexdigest().upper() != sig
-                   for rel, sig in LEGACY.items()):
-                raise ValueError("Backup mismatch. No packages changed.")
-        print("Verified backup", backup)
+    if upgrades:
+        verified_backup(backup, upgrades)
+        # Catch drift anywhere in the batch before writing even the first package.
+        for dst, before in upgrades.items():
+            require_unchanged(dst, before)
     target.mkdir(parents=True, exist_ok=True)
     for action, src, dst, expected in plans:
         if action == "add":
             shutil.copytree(src, dst)
         else:
-            if manifest(dst) != LEGACY:
-                raise ValueError("Local change during installation. Review the backup.")
-            for rel in expected:
-                path = dst / rel
-                path.parent.mkdir(parents=True, exist_ok=True)
-                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-                    tmp.write((src / rel).read_bytes())
-                os.replace(tmp.name, path)
+            upgrade(src, dst, upgrades[dst], expected)
         if manifest(dst) != expected:
             raise ValueError(f"Verification failed: {dst}. Check partial installation.")
     print("Verified changes", len(plans))
@@ -99,10 +146,10 @@ def install(target, backup=None, apply=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", type=Path, required=True)
-    parser.add_argument("--backup", type=Path, help="New ZIP for upgrading the original skunk-works only")
+    parser.add_argument("--backup", type=Path, help="New ZIP outside the skills directories, required for upgrades")
     parser.add_argument("--apply", action="store_true", help="Write changes after preflight")
     options = parser.parse_args()
     try:
         install(options.target, options.backup, options.apply)
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, BadZipFile) as exc:
         parser.error(str(exc))
