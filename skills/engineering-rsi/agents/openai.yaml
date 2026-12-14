@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Skill Evaluation"
+  short_description: "Run bounded trials and compare skill revisions"
+  default_prompt: "Use $engineering-rsi to compare these skill revisions on matched tasks and recommend which to keep."

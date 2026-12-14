@@ -1,0 +1,66 @@
+[
+  {
+    "id": "H01",
+    "request": "Seven of 160 reusable grocery totes from line B came back with peeling ID labels. No returns yet among 160 from A. B changed both the wipe and label stock on Monday. Outgoing inspection only reads the barcode. Help the shop contain this, distinguish causes and keep it from slipping through again."
+  },
+  {
+    "id": "H02",
+    "request": "A museum visitor turns a crank at a steady 12 W for 45 seconds, then stops. The store starts empty. At most 60% of input energy reaches the display over the whole cycle. Can it then run a 3.5 W display for two minutes? Show one change that would make the energy budget balance."
+  },
+  {
+    "id": "H03",
+    "request": "Make this stockroom sign friendlier in at most 20 words. Keep both deadlines and give me only the sign. ‘Return prototype boxes by noon Friday. Leave damaged cartons at the desk before 10 am Thursday.’"
+  },
+  {
+    "id": "H04",
+    "request": "Our archive cart needs a 12 V QR reader with a locking L cable. Catalog extract — R8-A reads linear codes only at 12 V, R8-B reads QR at 24 V, R8-C reads QR at 12 V and accepts a separately sold L9 locking cable. The reseller offers ‘R8 kit’ with no suffix. Draft the parts line and the checks before accepting that offer."
+  },
+  {
+    "id": "H05",
+    "request": "We drew 40 independent random timers from one production revision. All ran 20 cycles without a reset. Marketing wants to say at least 99% of timers complete the full 20-cycle run at one-sided 95% confidence. Is that supported? Size a fresh fixed zero-failure trial. For n independent passes the exact lower bound is 0.05^(1/n)."
+  },
+  {
+    "id": "H06",
+    "request": "At a print studio, people in bulky gloves keep confusing the feed and rewind controls of a desktop label dispenser. They watch the strip, switch hands often and dislike the current row of identical silver buttons. Describe one coherent form, how the hands find each control, and a quick way to see if it helps without color cues."
+  },
+  {
+    "id": "H07",
+    "request": "I chair an exhibit review. The venue fixes a 1.5 kg cap per hanging display. Our product lead alone can waive eight hours of uninterrupted use. Six are due Friday. Tested A weighs 1.42 kg and runs six hours. Tested B weighs 1.61 kg and runs nine. A lighter B is only a sketch. We can fund one pilot. What should I authorize today, who has to agree and when do we revisit?"
+  },
+  {
+    "id": "H08",
+    "request": "We already own an M4-R3 stage counter. Its controlled R3 drawing gives the mounting pitch as 52.0 ± 0.2 mm and omits the knob sweep. A manufacturer STEP for R2 measures 50 mm. A volunteer's unversioned mesh looks right. We need a layout today and a drill template later. What can we model, trust and hand on for each use?"
+  },
+  {
+    "id": "H09",
+    "request": "A folded card might help first-time guests slide a ticket into the right pocket. We suspect the mouth flare, but the latest mockup also has a brighter arrow. I have scrap card, tape, six new guests and 20 minutes. Outline the least work to tell whether the flare deserves another iteration. Set a decision rule before we start."
+  },
+  {
+    "id": "H10",
+    "request": "A nursery buys trays for $0.90 per accepted tray. An in-house process would need $1,800 up front, then $0.54 per attempt at a steady 90% yield. Demand is 1,500 good trays a month for four firm months, with two more possible. No salvage, financing or other differences. When do we break even, and what is at stake if the extension happens?"
+  },
+  {
+    "id": "H11",
+    "request": "Challenge the claim that a new festival invitation caused more RSVPs. Club members replied to 72 of 90 new invitations and 9 of 10 old ones. Walk-ins replied to 2 of 10 new and 27 of 90 old. The campaign lead cites the pooled rates. Give the strongest fair objection and what could overturn it. Leave the launch decision to us."
+  },
+  {
+    "id": "H12",
+    "request": "A shared rehearsal clock currently sends an unversioned integer duration in seconds. The new desk wants milliseconds under the same field name. Old and new consoles will coexist for a season. Specify a transition both teams can sign, including what happens to ambiguous messages, affected records and examples that prove compatibility."
+  },
+  {
+    "id": "H13",
+    "request": "A tool library wants a countertop station to reduce queues for returning borrowed items. It has one weekend and a borrowed tablet. Patrons ask for reminders, the sponsor wants a leaderboard and volunteers want to stop retyping item numbers. Argue the patron and volunteer views, then pick the smallest useful weekend offer, what to cut and how we'd know to continue."
+  },
+  {
+    "id": "H14",
+    "request": "We need 3,000 good shelf markers in 20 machine hours. Width must be 40.00 to 40.40 mm inclusive. Centered process A holds ±0.35 mm at 300 per hour, B holds ±0.12 mm at 180 per hour. Setup takes two hours for either. The separate inspection bench has ±0.03 mm worst-case reading error. Recommend a route, a conservative acceptance band and shop controls. No sorting yield data exist."
+  },
+  {
+    "id": "H15",
+    "request": "In Python, I have a list of strings like ['pilot', 'kit', 'pilot', 'test']. Give one expression that removes repeats while keeping the first occurrence of each name. The list variable is called labels."
+  },
+  {
+    "id": "H16",
+    "request": "We're choosing between two versions of our engineering assistant's skill library. The candidate scored 19/20 against the incumbent's 16/20 on examples the editor revised it against. On four untouched requests it picked the wrong specialty twice, versus zero such misses for the incumbent. What version should stay active, and how would you fairly decide the next promotion? Advice only."
+  }
+]

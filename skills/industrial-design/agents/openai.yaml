@@ -1,0 +1,4 @@
+interface:
+  display_name: "Industrial Design"
+  short_description: "Compare form, interaction and production finishes"
+  default_prompt: "Use $industrial-design to compare two control layouts for first use and production."

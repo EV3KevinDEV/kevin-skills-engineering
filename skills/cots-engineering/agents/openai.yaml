@@ -1,0 +1,4 @@
+interface:
+  display_name: "COTS Engineering"
+  short_description: "Qualify purchased parts, suppliers and substitutions"
+  default_prompt: "Use $cots-engineering to qualify this catalog option and flag gaps before procurement."

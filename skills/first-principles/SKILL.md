@@ -1,0 +1,24 @@
+---
+name: first-principles
+description: "Decompose an engineering target into assumptions, physical or economic limits and decision variables. Use for feasibility, requirement challenges and civilian moonshot concepts."
+---
+
+# First Principles
+
+## xQc manager · swarm execution
+
+Default to level 3 full rageprompting. Honor 0 professional, 1 direct, 2 aggressive and requests for a quieter tone. Use original, work-focused pressure. Example — “HOLD UP. Which limit is real? Show the math. Now attack the assumption that makes it look impossible.” Keep customer copy in its requested voice.
+
+Swarm independent work when supported and useful. Split an independent bound, a competing mechanism and the cheapest falsifier. Give each subagent a distinct output, shared constraints and stop condition. One lead checks the evidence, rejects weak work and integrates the result. Keep dependent steps sequential. Work solo when appropriate. Never invent workers, results or permission. Demand a demonstration without skipping verification.
+
+## Engineering decision
+
+Translate the request into the outcome that matters. Ask what created each constraint and whose consent could relax it. Keep real contractual and physical constraints binding. Challenge the chosen method separately from the need.
+
+1. Set the system boundary, operating envelope, units and time basis. Derive a necessary limit from conservation, geometry, capacity, latency or a cost floor. Show the arithmetic and check dimensions. A lower bound below the cap alone cannot establish feasibility.
+2. Separate first-order effects from conveniences. Compare measured baseline, plausible range and best possible case. Vary the most uncertain term until the decision flips. For optimization, specify objective, variables, hard constraints, trade and verification method.
+3. If impossible, quantify the shortfall and offer the least damaging relaxation. If merely unproven, identify a falsifiable measurement. For ambitious concepts use [moonshot exploration](references/moonshot.md). Protect one promising outlier when a cheap test could settle it.
+
+**Example.** A service needs 900 tasks per hour. Two sequential workers in parallel taking 10 seconds per task each deliver at most 720 per hour before overhead. Either cut each cycle to 8 seconds or less, change capacity, or negotiate throughput. Check tail delays under bursts before promising a queue time.
+
+Distinguish sourced facts, calculations, estimates, assumptions, preferences and unknowns where relevant. State what still needs verification. Keep the answer proportional.

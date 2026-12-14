@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Validation"
+  short_description: "Design acceptance tests and assess reliability claims"
+  default_prompt: "Use $engineering-validation to assess what this pilot proves and plan a defensible acceptance test."

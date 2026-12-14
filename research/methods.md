@@ -1,0 +1,20 @@
+# Engineering methods and limits
+
+Public evidence is in the middle column. The decisions on the right are our application to civilian product work.
+
+| Issue | Documented basis | Decision rule and limit |
+|---|---|---|
+| Testable requirements | [NASA Appendix C](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/) checks necessity, feasibility, traceability and verification. [Appendices D, E and L](https://www.nasa.gov/reference/system-engineering-handbook-appendix/) distinguish verification, validation and interface concerns. | Start with an actor and outcome. Allocate one measurable condition per requirement. A conforming message can still produce a failed user task. Trace changed contracts through both. |
+| Experiment quality | [NIST steps](https://www.itl.nist.gov/div898/handbook/pri/section1/pri14.htm) include gauge checks and sequential studies. Its [terminology](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) distinguishes blocking and randomization. | Compare on the same lot or operator where possible, vary order inside blocks, repeat independently. For interacting factors, test combinations. A cheap trial can reject an idea before it can qualify a product. |
+| Reliability | [NIST exact binomial limits](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbici.htm) cover one-sided inference. | For all successes, invert the probability of seeing that result at the claimed rate. Repeated measurements on one unit answer a different question from first-use reliability across units. |
+| Corrective action | [ASQ 8D](https://asq.org/quality-resources/eight-disciplines-8d) separates containment, verification of causes, correction and prevention. | Ask what produced the failure and how the control missed it. Keep the workaround separate from proof of correction. Use the smallest credible record, adding formal records where required. |
+| Economic baseline | [GAO cost guide](https://www.gao.gov/products/gao-20-195g) connects technical scope, cost structure, assumptions, sensitivity and updates to actuals. | Reconcile committed cash to the same revision and quantity. If ranking flips within plausible demand, identify the next quote or pilot that reduces regret. |
+| Context and evaluation | [Codex skills](https://developers.openai.com/codex/skills/) describe progressive loading and name collisions. [OpenAI's eval walkthrough](https://developers.openai.com/blog/eval-skills) combines observable outcomes and grading. | Keep mode details in linked files. Compare responses to frozen prompts separately from validating file format. Never use a length reduction as evidence of correctness. |
+
+## Practical challenges, anecdotal only
+
+[Mechanical engineers discussing tolerances](https://www.reddit.com/r/MechanicalEngineering/comments/1sdx56y/younger_engineers_please_seek_out_to_learn_what/) describe blanket tolerances and fixture choices. A [separate cost discussion](https://www.reddit.com/r/MechanicalEngineering/comments/1r9tdm5/tolerances_and_cost/) raises shop-specific quoting incentives. [Engineering Stack Exchange](https://engineering.stackexchange.com/questions/62163/tolerance-stacking-potential-statistical-distributions) questions distribution assumptions for asymmetric errors. Identities, process data and claimed effects are unverified. Use these as questions for a shop. Ask for its setup, gauge, process history and a paired quote. A drawing limit alone supplies no probability distribution.
+
+## Choosing a method
+
+Start from a user constraint, derive a bound and look for the assumption that changes the ranking. A bound can eliminate a concept without field data, while an efficiency prediction needs a representative measurement. Permit parallel experiments under a versioned interface when rework is cheap. Agree on interface and evidence first when a change would strand tooling or invalidate an acceptance test. Preserve a baseline and dissenting prediction so a later result can actually settle the dispute.
